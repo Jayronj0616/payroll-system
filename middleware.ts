@@ -22,7 +22,8 @@ export async function middleware(request: NextRequest) {
   // them directly with an Authorization header, not a browser session.
   // They're still protected, just by their own CRON_SECRET check inside
   // the route handler instead of this cookie gate.
-  if (pathname.startsWith("/api/cron/")) {
+  // The budget-tracker feed is protected by BUDGET_API_KEY inside its route.
+  if (pathname.startsWith("/api/cron/") || pathname.startsWith("/api/budget/")) {
     return next();
   }
 
