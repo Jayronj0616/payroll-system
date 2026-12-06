@@ -13,3 +13,6 @@ out
 .claude/settings.local.json
 
 tsconfig.tsbuildinfo
+
+.vercel
+.env*
