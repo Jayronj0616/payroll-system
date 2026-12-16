@@ -24,8 +24,9 @@ type SearchParams = {
 export default async function PayrollsPage({
   searchParams,
 }: {
-  searchParams: SearchParams;
+  searchParams: Promise<SearchParams>;
 }) {
+  const query = await searchParams;
   const session = await requireSession();
   if (session.accountId === null) {
     redirect("/accounts");
@@ -67,7 +68,7 @@ export default async function PayrollsPage({
 
   const latestPayrollDate = latestRow?.payroll_date ?? null;
 
-  const selectedPayrollDate = searchParams.payroll_date || latestPayrollDate;
+  const selectedPayrollDate = query.payroll_date || latestPayrollDate;
 
   // No selected date means the account has no payrolls at all (the date
   // defaults to the latest one), so there is nothing to load.
@@ -141,7 +142,7 @@ export default async function PayrollsPage({
         selectedPayrollDate={selectedPayrollDate}
         entryPayrollDate={entryPayrollDate}
         historySummary={historySummary}
-        initialTab={searchParams.tab === "history" ? "history" : "compute"}
+        initialTab={query.tab === "history" ? "history" : "compute"}
         isDemo={session.username === DEMO_USERNAME}
       />
     </>

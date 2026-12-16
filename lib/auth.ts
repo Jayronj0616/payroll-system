@@ -9,7 +9,7 @@ import { SESSION_COOKIE_NAME, SessionPayload, verifySessionCookieValue } from ".
  * for reading *who* is logged in once you know someone is).
  */
 export async function getSession(): Promise<SessionPayload | null> {
-  const cookieValue = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const cookieValue = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   return verifySessionCookieValue(cookieValue);
 }
 

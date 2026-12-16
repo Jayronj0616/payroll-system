@@ -23,7 +23,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const cookieValue = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const cookieValue = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionCookieValue(cookieValue);
   // Superadmin sessions have no account_id by construction (see lib/session.ts).
   // They get a distinct sidebar shell instead of the tenant topbar — both so
@@ -31,9 +31,9 @@ export default async function RootLayout({
   // you're in platform admin, not a tenant workspace.
   const isOwner = session?.accountId === null;
   // The landing page has its own header and must never sit inside the app
-  // shell, even for a visitor who still has a session cookie. middleware.ts
+  // shell, even for a visitor who still has a session cookie. proxy.ts
   // forwards the path as x-pathname since layouts can't read it directly.
-  const showShell = !!session && headers().get("x-pathname") !== "/";
+  const showShell = !!session && (await headers()).get("x-pathname") !== "/";
 
   return (
     <html lang="en" className={poppins.variable}>

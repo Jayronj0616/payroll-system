@@ -48,7 +48,7 @@ export async function login(formData: FormData): Promise<LoginState> {
     accountId: user.account_id,
   });
 
-  cookies().set(SESSION_COOKIE_NAME, cookieValue, {
+  (await cookies()).set(SESSION_COOKIE_NAME, cookieValue, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -65,6 +65,6 @@ export async function login(formData: FormData): Promise<LoginState> {
 }
 
 export async function logout() {
-  cookies().set(SESSION_COOKIE_NAME, "", { path: "/", maxAge: 0 });
+  (await cookies()).set(SESSION_COOKIE_NAME, "", { path: "/", maxAge: 0 });
   redirect("/");
 }

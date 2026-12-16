@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { getSupabaseServerClient } from "@/lib/supabase-server";

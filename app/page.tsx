@@ -32,7 +32,7 @@ function CheckIcon() {
 export default async function LandingPage({
   searchParams,
 }: {
-  searchParams: { login?: string };
+  searchParams: Promise<{ login?: string }>;
 }) {
   // "/" always renders the landing page, even for a browser with a valid
   // session cookie from an earlier visit — it's the entry point people
@@ -55,7 +55,7 @@ export default async function LandingPage({
           </nav>
           <div className="flex items-center gap-2">
             <LoginModal
-              autoOpen={searchParams.login === "1"}
+              autoOpen={(await searchParams).login === "1"}
               label="Sign in"
               buttonClassName="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
             />

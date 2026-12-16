@@ -6,7 +6,7 @@ import { verifySessionCookieValue, SESSION_COOKIE_NAME } from "@/lib/session";
 // requires a valid session cookie.
 const PUBLIC_PATHS = new Set(["/"]);
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Forward the path so app/layout.tsx can render "/" without the app shell.
